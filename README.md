@@ -5,8 +5,8 @@ E2E tests for the VocalHireAI app using [Playwright](https://playwright.dev/).
 ## Prerequisites
 
 - **Node.js 18+**
-- **Backend** running (e.g. `cd backend && npm run dev`) – required for auth and API
-- **Frontend** can be started by Playwright or run separately (`cd frontend && npm run dev`)
+- **Backend** running on **port 5000** (e.g. `cd backend && npm run dev`) – required for auth and API. The frontend Vite proxy and E2E expect backend at `http://localhost:5000`.
+- **Frontend** can be started by Playwright or run separately (`cd frontend && npm run dev`) on port 5173.
 
 ## Setup
 
@@ -25,7 +25,7 @@ cp .env.example .env
 Edit `automation-scripts/.env`:
 
 - **APP_BASE_URL** – frontend URL (default `http://localhost:5173`)
-- **API_BASE_URL** – backend URL (default `http://localhost:5000`)
+- **API_BASE_URL** – backend API URL (default `http://localhost:5000`). Must match the port the backend runs on (backend default port is 5000; keep proxy and E2E consistent).
 - **TEST_USER_EMAIL** – email of a user that exists in your DB (e.g. from backend seed)
 - **TEST_USER_PASSWORD** – that user’s password
 
